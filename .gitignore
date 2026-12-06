@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.env
+dist/
+# Run folders are kept in git on purpose (append-only history),
+# but raw downloaded source files can be large or confidential:
+data/ventures/*/sources/*
+!data/ventures/*/sources/.gitkeep

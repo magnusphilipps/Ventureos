@@ -1,0 +1,12 @@
+# Built from public sources only. Background research is the job of the
+# Founder Signal Engine (M4); for now we record just what the source states.
+
+id: marcus-quek
+name: Marcus Quek
+roles:
+  - organisation: Akro
+    title: Co-Founder & CEO
+    current: true
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+notes: Prior experience, education and technical background not yet researched.

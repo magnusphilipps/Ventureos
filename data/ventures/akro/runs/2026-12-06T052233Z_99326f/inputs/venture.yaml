@@ -1,0 +1,102 @@
+# Akro — first VentureOS test case.
+# Built only from public sources (Dec 2026). Almost everything is a founder
+# claim relayed by the press: a press release is the company speaking, so it
+# is NOT 'external' evidence even when a news site publishes it.
+
+id: akro
+name: Akro
+website: https://akro.ai
+headquarters: Singapore
+stage: pre_seed
+sector: AI document intelligence / data-workflow automation for regulated industries
+business_model: enterprise_licence
+business_model_provenance: inference   # customers are enterprise + government; pricing model not disclosed
+
+description:
+  statement: >
+    Automates data workflows in regulated industries using proprietary models
+    that read scanned documents, handwriting and messy forms.
+  provenance: founder_claim
+  source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  as_of: 2026-06-30
+
+team:
+  - person_id: marcus-quek
+    role: Co-Founder & CEO
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  - role: Co-Founder(s)
+    description: >
+      Lead investor's statement refers to "the founders" (plural), so at least one
+      other co-founder exists. Not named in the source.
+    provenance: inference
+
+financials:
+  - name: headcount
+    value: 8
+    unit: count
+    period: 2026-06
+    note: "Company says team grew from 2 to 8 in its first year"
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+
+funding_history:
+  - stage: pre_seed
+    announced: 2026-06-30
+    amount: {value: 700000, unit: USD, provenance: founder_claim,
+             source: "https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/"}
+    instrument: unknown
+    lead_investors: [Amigos Venture Capital]
+    other_investors: ["Strategic angels (financial services, healthcare, consumer tech) — unnamed"]
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+
+founder_claims:
+  - statement: Proprietary models read scanned documents, handwriting and messy forms.
+    topic: product
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  - statement: Uses a network of specialised models rather than one general-purpose model.
+    topic: product
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  - statement: Faster and cheaper than alternatives, with complete data privacy.
+    topic: product
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  - statement: Higher extraction accuracy than frontier AI models and existing document-intelligence tools.
+    topic: competition   # the key claim the Company/USP engine must challenge
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  - statement: Has customers in defence, financial services and logistics, including government and enterprise clients.
+    topic: traction
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  - statement: Moved from early prototype to production deployments within its first year.
+    topic: traction
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  - statement: Signed a strategic partnership with ti&m to extend reach in APAC and EMEA.
+    topic: traction
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  - statement: Round will fund engineering hires and AI hardware for research.
+    topic: financials
+    provenance: founder_claim
+    source: https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+
+unknowns:
+  - Identity and background of the other co-founder(s)
+  - Founding date
+  - Revenue / ARR and number of paying customers (vs pilots)
+  - Customer names, contract sizes and concentration
+  - Pricing model (per document, per seat, licence, on-premise deployment fee)
+  - Accuracy benchmark — datasets, methodology, which frontier models compared
+  - Instrument and valuation of the pre-seed round
+  - Monthly burn and runway
+  - Scope and commercial terms of the ti&m partnership
+  - Whether models are trained from scratch or fine-tuned from open-weight models
+
+sources:
+  - https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/
+  - https://akro.ai

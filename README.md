@@ -1,0 +1,65 @@
+# VentureOS
+
+An evidence-based **Venture Qualification Engine**: it analyses an early-stage company and, eventually, writes a VC-style investment memo in which every statement traces back to labelled evidence.
+
+> **The one rule:** the memo can only say what the evidence ledger supports.
+
+Status: **M0 (skeleton) + M1 (Venture Intake)** done. See the roadmap in `docs/stack-and-architecture.md`.
+
+## Quick start
+
+```bash
+# one-time: install uv (https://docs.astral.sh/uv/) then
+uv sync                                   # creates .venv and installs everything
+
+uv run ventureos validate data/ventures/akro   # check a venture + its founders
+uv run ventureos run data/ventures/akro        # create a new append-only run folder
+uv run pytest                                  # run the test suite
+```
+
+## Key ideas (read these first)
+
+**Provenance on everything.** Every value has a `provenance` label:
+
+| Label | Meaning |
+|---|---|
+| `verified` | checked against a primary source (bank statement, registry, contract) |
+| `external` | independent third-party source found by research |
+| `founder_claim` | stated by the company — including in press releases |
+| `inference` | VentureOS's own reasoning |
+| `unknown` | we know we don't know (goes in the venture's `unknowns` list) |
+
+`verified` and `external` must name a `source`. A calculated metric is only as strong as its weakest input.
+
+**People are separate from ventures.** Founders live in `data/people/<id>.yaml`. Ventures list them by `person_id`. One person can be on many ventures, or on none yet.
+
+**Errors vs warnings.** `validate` *errors* mean the data is malformed, and nothing can run. *Warnings* mean the data is valid but weak (unsourced claims, unidentified founders). Warnings are early due-diligence questions.
+
+**Runs are append-only.** Each `ventureos run` creates `runs/<timestamp>_<hash>/` containing a frozen copy of the inputs and a `run.json` (code version, input hash, and later the model and prompt versions). Old runs are never edited.
+
+## Layout
+
+```
+src/ventureos/
+  models/       Pydantic schemas: common (Provenance, Fact, Claim), person, venture, run
+  intake/       YAML loading + validation + quality warnings
+  runs.py       append-only run folders
+  cli.py        thin command-line layer
+data/
+  people/       one YAML file per person
+  ventures/     one folder per venture: venture.yaml, sources/, runs/
+docs/           brief, vision, architecture, decisions/ (one file per design decision)
+tests/
+```
+
+## Adding a venture
+
+1. Copy `data/ventures/akro/venture.yaml` into `data/ventures/<new-id>/` and edit it.
+2. Add a `data/people/<person-id>.yaml` for each identified founder.
+3. Run `uv run ventureos validate data/ventures/<new-id>` until there are no errors.
+
+Financial input names must come from `KNOWN_FINANCIAL_INPUTS` in `src/ventureos/models/venture.py` (e.g. `mrr`, `monthly_net_burn`, `customers`). A typo is an error, not a silent gap.
+
+## Secrets
+
+Copy `.env.example` to `.env` and add your `ANTHROPIC_API_KEY` (needed from M4). `.env` is git-ignored. Never paste the key into chat or commit it.
