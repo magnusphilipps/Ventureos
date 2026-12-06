@@ -26,6 +26,7 @@ The owner is learning AI systems, software architecture and venture analysis. Ex
 uv sync                                   # install
 uv run pytest                             # all tests must pass before committing
 uv run ventureos validate data/ventures/akro
+uv run ventureos metrics data/ventures/akro
 uv run ventureos run data/ventures/akro
 ```
 

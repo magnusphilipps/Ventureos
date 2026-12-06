@@ -55,10 +55,27 @@ KNOWN_FINANCIAL_INPUTS: dict[str, tuple[str, str]] = {
     "customers": ("count", "paying customers at end of period"),
     "new_customers": ("count", "paying customers added in the period"),
     "churned_customers": ("count", "paying customers lost in the period"),
+    # The "MRR bridge": how existing customers' MRR moved during the period.
+    # Needed for gross and net revenue retention (GRR / NRR).
+    "expansion_mrr": ("currency", "MRR added by existing customers (upsells) during the period"),
+    "contraction_mrr": ("currency", "MRR lost to downgrades by customers who stayed, during the period"),
+    "churned_mrr": ("currency", "MRR lost from customers who left during the period"),
     "users": ("count", "registered users at end of period"),
     "monthly_active_users": ("count", "users active in the last month of the period"),
     "headcount": ("count", "full-time-equivalent staff at end of period"),
 }
+
+# "Point" inputs describe a level at the END of their period (cash in the bank
+# on 30 Sep). Every other input is a "flow": an amount over the whole period
+# (revenue for Q3). The calculator combines the two kinds differently.
+POINT_INPUTS: frozenset[str] = frozenset(
+    {"mrr", "cash_balance", "customers", "users", "monthly_active_users", "headcount"}
+)
+
+# Every input must be >= 0, except these two:
+# - monthly_net_burn < 0 means the company generated cash in the period;
+# - gross_margin < 0 means it costs more to deliver the product than it earns.
+NEGATIVE_ALLOWED: frozenset[str] = frozenset({"monthly_net_burn", "gross_margin"})
 
 
 class FinancialInput(Fact):
@@ -76,12 +93,18 @@ class FinancialInput(Fact):
         if not ok:
             expected = "a 3-letter currency code like USD" if kind == "currency" else f"'{kind}'"
             raise ValueError(f"'{self.name}' needs unit {expected}, got '{self.unit}'")
+        if self.value < 0 and self.name not in NEGATIVE_ALLOWED:
+            raise ValueError(f"'{self.name}' cannot be negative, got {self.value}")
+        if self.name == "gross_margin" and self.value > 100:
+            raise ValueError(f"'gross_margin' is in percentage points and cannot exceed 100, got {self.value}")
         return self
 
 
 def _require_currency(fact: Fact | None, field: str) -> None:
     if fact is not None and not is_currency(fact.unit):
         raise ValueError(f"'{field}' must be in a currency (e.g. USD), got unit '{fact.unit}'")
+    if fact is not None and fact.value < 0:
+        raise ValueError(f"'{field}' cannot be negative, got {fact.value}")
 
 
 class VentureMember(Sourced):
@@ -102,6 +125,13 @@ class VentureMember(Sourced):
     def _unidentified_needs_description(self) -> "VentureMember":
         if self.person_id is None and not self.description:
             raise ValueError("a team member without person_id needs a 'description' of what is known")
+        return self
+
+    @model_validator(mode="after")
+    def _equity_is_a_percentage(self) -> "VentureMember":
+        e = self.equity_pct
+        if e is not None and (e.unit != "pct" or not 0 <= e.value <= 100):
+            raise ValueError(f"'equity_pct' must have unit 'pct' and lie between 0 and 100, got {e.value} {e.unit}")
         return self
 
 

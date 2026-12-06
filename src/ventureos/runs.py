@@ -4,8 +4,9 @@ Every analysis run gets its own folder under data/ventures/<id>/runs/<run_id>/:
 
     run.json      RunRecord: what produced this run
     inputs/       frozen copy of venture.yaml and every founder file used
+    metrics.json  MetricsReport from the metrics stage (M2)
 
-Later milestones add one JSON file per pipeline stage to the same folder.
+Each later milestone adds one JSON file per pipeline stage to the same folder.
 An existing run folder is never written to again.
 """
 
@@ -47,8 +48,22 @@ def code_version() -> str:
         return "unknown"
 
 
-def create_run(loaded: LoadedVenture, stages_completed: list[str], now: datetime | None = None) -> Path:
-    """Create a new run folder with run.json and a frozen copy of the inputs."""
+def create_run(
+    loaded: LoadedVenture,
+    stages_completed: list[str],
+    now: datetime | None = None,
+    outputs: dict[str, str] | None = None,
+) -> Path:
+    """Create a new run folder with run.json, a frozen copy of the inputs, and stage outputs.
+
+    `outputs` maps a file name to its contents, e.g. {"metrics.json": "..."}.
+    Everything is written while the folder is being created; it is never
+    written to again afterwards.
+    """
+    outputs = outputs or {}
+    for name in outputs:
+        if "/" in name or name in ("run.json", "inputs"):
+            raise ValueError(f"invalid stage output name '{name}'")
     now = now or datetime.now(UTC)
     ihash = input_hash(loaded)
     run_id = f"{now:%Y-%m-%dT%H%M%SZ}_{ihash[:6]}"
@@ -60,6 +75,8 @@ def create_run(loaded: LoadedVenture, stages_completed: list[str], now: datetime
     shutil.copy2(loaded.venture_file, inputs / "venture.yaml")
     for pid, path in loaded.person_files.items():
         shutil.copy2(path, inputs / "people" / f"{pid}.yaml")
+    for name, content in outputs.items():
+        (run_dir / name).write_text(content, encoding="utf-8")
 
     record = RunRecord(
         run_id=run_id,

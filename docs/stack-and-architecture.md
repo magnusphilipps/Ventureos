@@ -1,6 +1,6 @@
 # VentureOS — Stack & Architecture
 
-**Status:** v0.3 (2026-12-06). M0 and M1 are built.
+**Status:** v0.4 (2026-12-06). M0, M1 and M2 are built.
 **Companion docs:**
 - `brief.md`: source of truth for V1 scope.
 - `later-stage-vision.md`: architectural context only. **Nothing in it gets built in V1.**
@@ -43,7 +43,7 @@ Every claim in the memo traces back to a *Finding*. Every Finding cites *Evidenc
 | Environment | **uv** | One tool for venv, dependencies and running commands. |
 | Data models | **Pydantic v2** | Every input and output is a typed, validated schema. The same schemas validate LLM output and could later serve as API schemas. |
 | Money/maths | `decimal.Decimal` | Exact financial arithmetic. |
-| Tests | **pytest** | 45 tests in 0.2 s at M1. |
+| Tests | **pytest** | 172 tests in about 0.5 s at M2. |
 | Interface | **CLI (Typer)**, as a thin layer over the library | A web API could later call the same functions. |
 | Inputs | **YAML**: one file per venture, one per person | Easy to hand-edit, diff and version. |
 | Outputs | **JSON** per stage, plus **Markdown** memo | Every intermediate result can be inspected. |
@@ -78,13 +78,13 @@ Slowness in a typical Python backend usually comes from row-by-row loops over la
 ventureos/
   pyproject.toml  README.md  CLAUDE.md  .env.example
   docs/  brief.md  later-stage-vision.md  stack-and-architecture.md  decisions/
-  config/stage_profiles.yaml          # planned (M2/M3)
+  config/stage_profiles.yaml          # planned (M3 or later, with benchmarks)
   src/ventureos/
     models/        common.py (Provenance, Fact, Claim, Sourced), person.py, venture.py, run.py   ✓
     intake/        loader.py: YAML → models, errors vs quality warnings                         ✓
     runs.py        append-only run folders + RunRecord                                           ✓
     cli.py         validate, run                                                                 ✓
-    metrics/       M2
+    metrics/       periods.py, result.py (MetricResult), calculators.py, registry.py, engine.py              ✓
     evidence/      M3
     research/      M5: search + fetch + cache, no judgement
     engines/       M4–M9
@@ -136,8 +136,9 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 - financials that are all founder claims;
 - no unknowns recorded.
 
-**Planned for M2–M9 (unchanged from v0.2):**
-- `MetricResult`: status + formula + inputs + weakest provenance.
+**Implemented at M2:** `MetricResult` (status + value + formula + inputs + weakest provenance + reason + flags + stage note) and `MetricsReport`. New financial inputs: `expansion_mrr`, `contraction_mrr`, `churned_mrr`. New intake rules: no negative inputs except `monthly_net_burn` and `gross_margin` (≤ 100); equity 0–100.
+
+**Planned for M3–M9:**
 - `Evidence`: with a `subject`.
 - `Finding`: separate `founder_claim` and `assessment` fields.
 - `Gap`: with `evidence_that_would_resolve`.
@@ -160,13 +161,14 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 
 ## 6. Stage awareness
 
-`config/stage_profiles.yaml` (planned) records what's expected and what's material at each stage. Benchmarks start marked `unsourced` until they're cited. At M1, stage awareness appears in a single quality warning: missing financials.
+`config/stage_profiles.yaml` (planned) records what's expected and what's material at each stage. Benchmarks start marked `unsourced` until they're cited. At M1, stage awareness appears in a single quality warning: missing financials. At M2, metrics carry a `stage_note` (e.g. "Rule of 40 is rarely meaningful before Series A") but stage never hides a value.
 
 ---
 
 ## 7. Testing & evaluation
 
-- **Unit tests** for every rule. Currently 45 tests covering models, intake, runs and the CLI.
+- **Unit tests** for every rule. Currently 172 tests covering models, intake, periods, all 20 metrics, runs and the CLI.
+- **Synthetic case for maths:** `tests/fixtures/ventures/demo-saas` has a full set of numbers, so every calculator is tested against a hand-worked value. It lives under `tests/`, never `data/`, so it can't be mistaken for a real company.
 - **First golden case: Akro** (`data/ventures/akro`).
   - Singapore, pre-seed, $700k (June 2026), AI document intelligence for regulated industries.
   - Chosen because it is recent (after the model's training data), so the model can't know how it turns out.
@@ -183,7 +185,7 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 |---|---|---|
 | M0 | Skeleton: uv, pytest, Typer CLI, RunRecord, append-only runs | ✓ done |
 | M1 | Venture Intake: profiles, provenance, validation, quality warnings, Akro case | ✓ done |
-| M2 | Metrics & Valuation Calculator: 20 calculators, applicability, full tests | next |
+| M2 | Metrics & Valuation Calculator: 20 calculators, applicability, full tests | ✓ built (summary pending) |
 | M3 | Evidence Framework: ledger, provenance propagation, evidence subjects | |
 | M4 | Founder Signal Engine: first LLM stage, extraction only | |
 | M5 | Market Attractiveness Engine: first research loop; LangGraph evaluation | |
@@ -215,18 +217,9 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 
 ---
 
-## 10. Metric definitions to settle in M2
+## 10. Metric definitions (settled in M2)
 
-- **Churn:** monthly or annual, logo or revenue.
-- **NRR / GRR:** cohort window.
-- **LTV:** if churn = 0, return `invalid_inputs`.
-- **CAC:** fully loaded or paid acquisition only.
-- **Burn multiple:** if net new ARR ≤ 0, return a flagged status.
-- **Rule of 40:** which margin to use.
-- **CAGR:** undefined when the starting value is ≤ 0.
-- **Valuation:** post = pre + investment, ownership = investment ÷ post. SAFE conversion and option-pool effects come later.
-
----
+Settled by the owner in the M2 briefing and recorded in [ADR 0005](decisions/0005-metric-definitions.md): churn basis, CAC loading, LTV with zero churn, burn multiple when ARR shrinks, Rule of 40 margin, NRR/GRR window, stage relevance, valuation scope, sign rules and the small-sample threshold.
 
 ## 11. Resolved questions (2026-12-06)
 

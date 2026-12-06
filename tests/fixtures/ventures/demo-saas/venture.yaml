@@ -1,0 +1,67 @@
+# SYNTHETIC TEST COMPANY. Not a real business; every number is made up.
+#
+# Demo SaaS exists so that every M2 calculator has the inputs it needs.
+# The numbers are chosen so each metric has a round, hand-checkable answer.
+# The expected values are worked out by hand in tests/test_metrics.py.
+#
+# Provenance is deliberately mixed, to test that each metric takes the
+# weakest provenance of its inputs:
+#   verified       cash, burn, revenue, COGS, S&M spend ("bank statements", "accounts")
+#   founder_claim  MRR, customers, the MRR bridge, the raise
+
+id: demo-saas
+name: Demo SaaS (synthetic)
+headquarters: Nowhere (synthetic)
+stage: seed
+sector: Synthetic B2B software for testing VentureOS
+business_model: b2b_saas
+business_model_provenance: founder_claim
+
+description:
+  statement: A fictional B2B SaaS company used to test the metrics calculator.
+  provenance: founder_claim
+  source: "synthetic: test fixture"
+
+team:
+  - person_id: demo-founder
+    role: Founder & CEO
+    provenance: founder_claim
+    source: "synthetic: cap table"
+    equity_pct: {value: 60, unit: pct, provenance: founder_claim, source: "synthetic: cap table"}
+
+financials:
+  # MRR history: growth, CAGR, ARR, burn multiple and the start of the MRR bridge.
+  - {name: mrr, value: 10500, unit: USD, period: 2024-10, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: mrr, value: 28000, unit: USD, period: 2025-10, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: mrr, value: 33000, unit: USD, period: 2026-06, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: mrr, value: 40000, unit: USD, period: 2026-09, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: mrr, value: 42000, unit: USD, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
+
+  # October 2026: customers and the MRR bridge (40,000 + 1,000 new + 3,000 − 500 − 1,500 = 42,000).
+  - {name: customers, value: 14, unit: count, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: new_customers, value: 2, unit: count, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: churned_customers, value: 1, unit: count, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: expansion_mrr, value: 3000, unit: USD, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: contraction_mrr, value: 500, unit: USD, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: churned_mrr, value: 1500, unit: USD, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: sales_marketing_spend, value: 20000, unit: USD, period: 2026-10, provenance: verified, source: "synthetic: management accounts"}
+
+  # Q3 2026 accounts: gross margin, burn, Rule of 40 (revenue one year earlier too).
+  - {name: revenue, value: 78750, unit: USD, period: 2025-Q3, provenance: verified, source: "synthetic: management accounts"}
+  - {name: revenue, value: 126000, unit: USD, period: 2026-Q3, provenance: verified, source: "synthetic: management accounts"}
+  - {name: cogs, value: 25200, unit: USD, period: 2026-Q3, provenance: verified, source: "synthetic: management accounts"}
+  - {name: gross_margin, value: 82, unit: pct, period: 2026-Q3, provenance: founder_claim, source: "synthetic: deck",
+     note: "Deliberately differs from the calculated 80%, to test the mismatch flag"}
+  - {name: monthly_net_burn, value: 16800, unit: USD, period: 2026-Q3, provenance: verified, source: "synthetic: bank statements"}
+  - {name: cash_balance, value: 201600, unit: USD, period: 2026-09, provenance: verified, source: "synthetic: bank statements"}
+
+current_raise:
+  target_amount: {value: 2000000, unit: USD, provenance: founder_claim, source: "synthetic: term sheet"}
+  instrument: equity
+  pre_money: {value: 8000000, unit: USD, provenance: founder_claim, source: "synthetic: term sheet"}
+
+unknowns:
+  - Everything, because this company doesn't exist.
+
+sources:
+  - "synthetic: test fixture"

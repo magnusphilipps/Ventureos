@@ -15,7 +15,9 @@ Each milestone has a briefing (before) and a summary (after) in `docs/milestones
 uv sync                                   # creates .venv and installs everything
 
 uv run ventureos validate data/ventures/akro   # check a venture + its founders
-uv run ventureos run data/ventures/akro        # create a new append-only run folder
+uv run ventureos metrics data/ventures/akro    # calculate the 20 metrics (no run folder)
+uv run ventureos metrics tests/fixtures/ventures/demo-saas   # a synthetic company with every number
+uv run ventureos run data/ventures/akro        # validate + metrics, saved in a new append-only run folder
 uv run pytest                                  # run the test suite
 ```
 
@@ -58,13 +60,14 @@ One short entry per milestone. The full reasoning is in each milestone's briefin
 src/ventureos/
   models/       Pydantic schemas: common (Provenance, Fact, Claim), person, venture, run
   intake/       YAML loading + validation + quality warnings
+  metrics/      the 20 calculators, their registry and MetricResult
   runs.py       append-only run folders
   cli.py        thin command-line layer
 data/
   people/       one YAML file per person
   ventures/     one folder per venture: venture.yaml, sources/, runs/
 docs/           brief, vision, architecture, decisions/ (one file per design decision)
-tests/
+tests/          incl. fixtures/: the synthetic Demo SaaS company
 ```
 
 ## Adding a venture

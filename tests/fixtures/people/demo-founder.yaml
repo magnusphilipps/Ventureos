@@ -1,0 +1,10 @@
+# SYNTHETIC TEST PERSON for the Demo SaaS fixture. Not a real person.
+
+id: demo-founder
+name: Demo Founder (synthetic)
+roles:
+  - organisation: Demo SaaS (synthetic)
+    title: Founder & CEO
+    current: true
+    provenance: founder_claim
+    source: "synthetic: test fixture"
