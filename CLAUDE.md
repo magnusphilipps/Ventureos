@@ -3,9 +3,16 @@
 Read first: `docs/brief.md` (V1 scope, source of truth), `docs/stack-and-architecture.md`, `docs/decisions/`.
 `docs/later-stage-vision.md` is context only. **Do not build anything from it unless explicitly asked.**
 
+## Milestone process (mandatory)
+Every milestone follows `docs/milestones/README.md`:
+1. **Briefing first** (`/brief MNN`): write `docs/milestones/MNN-name/briefing.md` from the template, then **stop and wait for the owner's explicit approval**. No implementation code before approval.
+2. **Build**: implement, test and fix. If a decision comes up that the briefing didn't cover, stop and ask.
+3. **Summary after** (`/summary MNN`): write `summary.md` from the template, update the roadmap status and commit.
+
+The owner is learning AI systems, software architecture and venture analysis. Explain *why*, not just *what*, in briefings, summaries and chat.
+
 ## Rules
 - One milestone at a time, in the roadmap order. Don't implement later milestones early.
-- Before writing code for a feature: state the requirement, propose the simplest design, and explain the key decisions. The owner is learning, so explain *why*.
 - Every value carries `provenance`. Never add a field that holds a bare, unlabelled number or claim.
 - Deterministic maths lives in `metrics/`. LLMs never do arithmetic.
 - LLM work: extract first, then judge using only extracted evidence. Prompts are files, and outputs are Pydantic models.

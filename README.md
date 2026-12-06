@@ -6,6 +6,8 @@ An evidence-based **Venture Qualification Engine**: it analyses an early-stage c
 
 Status: **M0 (skeleton) + M1 (Venture Intake)** done. See the roadmap in `docs/stack-and-architecture.md`.
 
+Each milestone has a briefing (before) and a summary (after) in `docs/milestones/`. In Claude Code, use `/brief M2` and `/summary M2`.
+
 ## Quick start
 
 ```bash
