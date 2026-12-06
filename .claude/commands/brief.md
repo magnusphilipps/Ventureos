@@ -11,4 +11,6 @@ Write the **briefing** for milestone $ARGUMENTS.
    - explain every new concept in plain English, with an example based on the Akro test case;
    - give a recommendation and the reasoning for every decision.
 4. List the questions the owner must answer in "Decisions for you".
-5. **Do not write any implementation code.** End by summarising the briefing in a few lines in chat, then ask the owner to review, answer the decisions, and approve.
+5. **Do not write any implementation code.**
+6. If you're on `main`, first create the milestone branch (e.g. `m2/metrics-calculator`). Commit `briefing.md` alone, with a message like `MNN: <name> — briefing`. Do not push.
+7. End by summarising the briefing in a few lines in chat, then ask the owner to review, answer the decisions, and approve. Once they answer, record the answers in the briefing, set its status to *approved*, and commit it again (`MNN: <name> — briefing approved`) before writing any code.

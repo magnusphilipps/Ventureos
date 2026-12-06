@@ -39,6 +39,19 @@ uv run pytest                                  # run the test suite
 
 **Runs are append-only.** Each `ventureos run` creates `runs/<timestamp>_<hash>/` containing a frozen copy of the inputs and a `run.json` (code version, input hash, and later the model and prompt versions). Old runs are never edited.
 
+## Milestones
+
+One short entry per milestone. The full reasoning is in each milestone's briefing (written before building) and summary (written after), in [`docs/milestones/`](docs/milestones/).
+
+### M0 + M1 — Skeleton & Venture Intake ✓
+- **What was built:** an installable Python project with a CLI, data models for ventures and people, a validator, append-only run folders, and the first real test case (Akro).
+- **How it works:** `venture.yaml` and the founder files are loaded into Pydantic models. Malformed data is an *error*; valid but weak data is a *warning*. Each run freezes a copy of its inputs in a new folder.
+- **Key decisions:** people are stored separately from ventures ([ADR 0001](docs/decisions/0001-people-separate-from-ventures.md)); provenance is required from intake onwards, and press releases count as founder claims ([0002](docs/decisions/0002-provenance-from-intake.md)); runs are never edited ([0003](docs/decisions/0003-append-only-runs.md)); plain Python now, LangGraph evaluated at M5 ([0004](docs/decisions/0004-orchestration-plain-python-langgraph-later.md)).
+- **Docs:** [summary](docs/milestones/M00-M01-skeleton-and-intake/summary.md). Built before the briefing process existed, so it has no briefing.
+
+### M2 — Metrics & Valuation Calculator (in progress)
+- [Briefing](docs/milestones/M02-metrics-calculator/briefing.md), awaiting approval.
+
 ## Layout
 
 ```

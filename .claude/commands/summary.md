@@ -11,5 +11,9 @@ Write the **summary** for milestone $ARGUMENTS.
    - "How it works" walks through the actual files in reading order and quotes the few lines that matter most;
    - "Design decisions made" calls out anything that differs from the briefing, and why.
 4. Update the roadmap status table in `docs/stack-and-architecture.md` §8.
-5. Commit with a message like `MNN: <name> — summary`.
-6. In chat, give a 5-line recap and say what the next milestone is. Don't start it until the owner asks for its briefing.
+5. Update the project `README.md`, keeping it **general**:
+   - the status line and any new commands in "Quick start";
+   - one short entry for this milestone in the "Milestones" section: what was built, how it works in a sentence or two, and the key decisions, linking to the ADRs and to the milestone's `briefing.md` and `summary.md`.
+   The details belong in the summary, not the README.
+6. Commit with a message like `MNN: <name> — summary`. Do not push or merge: ask the owner first.
+7. In chat, give a 5-line recap and say what the next milestone is. Don't start it until the owner asks for its briefing.

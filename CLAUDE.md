@@ -5,9 +5,10 @@ Read first: `docs/brief.md` (V1 scope, source of truth), `docs/stack-and-archite
 
 ## Milestone process (mandatory)
 Every milestone follows `docs/milestones/README.md`:
-1. **Briefing first** (`/brief MNN`): write `docs/milestones/MNN-name/briefing.md` from the template, then **stop and wait for the owner's explicit approval**. No implementation code before approval.
+1. **Briefing first** (`/brief MNN`): on the milestone's own branch, write `docs/milestones/MNN-name/briefing.md` from the template and commit it. Then **stop and wait for the owner's explicit approval**. No implementation code before approval. Record the owner's answers in the briefing and commit it again.
 2. **Build**: implement, test and fix. If a decision comes up that the briefing didn't cover, stop and ask.
-3. **Summary after** (`/summary MNN`): write `summary.md` from the template, update the roadmap status and commit.
+3. **Summary after** (`/summary MNN`): write `summary.md` from the template, update the roadmap status and the README's general "Milestones" entry, and commit.
+4. **Never push or merge without asking the owner first.** Briefings and summaries are always committed, so they can be read on GitHub.
 
 The owner is learning AI systems, software architecture and venture analysis. Explain *why*, not just *what*, in briefings, summaries and chat.
 
