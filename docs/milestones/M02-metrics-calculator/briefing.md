@@ -1,6 +1,8 @@
 # M2 — Metrics & Valuation Calculator: Briefing
 
-**Status:** awaiting approval · **Date:** 2026-12-06
+**Status:** approved · **Date:** 2026-12-06
+
+> **Owner's answers (2026-12-06):** "Accept all". Every recommendation in §6 (decisions 1–13) is accepted as written.
 
 ## 1. In one paragraph
 M2 adds VentureOS's **calculator**: about 20 small, exact functions that turn the numbers recorded at intake (MRR, customers, burn, cash…) into the metrics investors use (ARR, growth, churn, runway, CAC, LTV, NRR, valuation…). It is the second box in the pipeline, between **Venture Intake** (M1) and the **Evidence Framework** (M3). None of it uses an LLM.

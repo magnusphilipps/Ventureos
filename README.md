@@ -50,7 +50,7 @@ One short entry per milestone. The full reasoning is in each milestone's briefin
 - **Docs:** [summary](docs/milestones/M00-M01-skeleton-and-intake/summary.md). Built before the briefing process existed, so it has no briefing.
 
 ### M2 — Metrics & Valuation Calculator (in progress)
-- [Briefing](docs/milestones/M02-metrics-calculator/briefing.md), awaiting approval.
+- [Briefing](docs/milestones/M02-metrics-calculator/briefing.md), approved. Build in progress.
 
 ## Layout
 
