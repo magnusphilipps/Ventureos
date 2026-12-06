@@ -1,0 +1,14 @@
+{
+  "run_id": "2026-12-06T064730Z_99326f",
+  "venture_id": "akro",
+  "created_at": "2026-12-06T06:47:30.913735Z",
+  "ventureos_version": "0.1.0",
+  "code_version": "26b0a7b",
+  "input_hash": "99326f5468529f5149b56ead22bd0d32275d4ee27116ba9d54595227d6afc220",
+  "model": null,
+  "prompt_hashes": {},
+  "stages_completed": [
+    "intake",
+    "metrics"
+  ]
+}

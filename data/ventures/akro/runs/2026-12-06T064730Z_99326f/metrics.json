@@ -1,0 +1,390 @@
+{
+  "venture_id": "akro",
+  "as_of": null,
+  "results": [
+    {
+      "metric": "mrr",
+      "name": "MRR",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "currency",
+      "period": null,
+      "formula": "reported monthly recurring revenue",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "mrr"
+      ],
+      "flags": [],
+      "reason": "needs: mrr",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "arr",
+      "name": "ARR",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "currency",
+      "period": null,
+      "formula": "MRR × 12",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "mrr"
+      ],
+      "flags": [],
+      "reason": "needs: mrr",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "mom_growth",
+      "name": "MoM growth",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "pct",
+      "period": null,
+      "formula": "MRR(m) ÷ MRR(m − 1) − 1",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "mrr"
+      ],
+      "flags": [],
+      "reason": "needs: mrr",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "yoy_growth",
+      "name": "YoY growth",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "pct",
+      "period": null,
+      "formula": "value(p) ÷ value(p − 1 year) − 1",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "mrr or revenue"
+      ],
+      "flags": [],
+      "reason": "needs MRR or revenue for two periods one year apart",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "cagr",
+      "name": "CAGR",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "pct",
+      "period": null,
+      "formula": "(end ÷ start)^(1/years) − 1",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "mrr or revenue"
+      ],
+      "flags": [],
+      "reason": "needs MRR or revenue for two periods at least one year apart",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "gross_margin",
+      "name": "Gross margin",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "pct",
+      "period": null,
+      "formula": "(revenue − COGS) ÷ revenue",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "revenue",
+        "cogs"
+      ],
+      "flags": [],
+      "reason": "needs revenue and cogs for the same period, or a reported gross_margin",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "net_burn",
+      "name": "Net burn",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "currency",
+      "period": null,
+      "formula": "reported average net cash outflow per month",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "monthly_net_burn"
+      ],
+      "flags": [],
+      "reason": "needs: monthly_net_burn",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "runway",
+      "name": "Runway",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "months",
+      "period": null,
+      "formula": "cash ÷ monthly net burn",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "cash_balance",
+        "monthly_net_burn"
+      ],
+      "flags": [],
+      "reason": "needs: cash_balance, monthly_net_burn",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "cac",
+      "name": "CAC",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "currency",
+      "period": null,
+      "formula": "all sales & marketing spend ÷ all new customers (fully loaded, blended)",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "sales_marketing_spend",
+        "new_customers"
+      ],
+      "flags": [],
+      "reason": "needs: sales_marketing_spend, new_customers",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "logo_churn",
+      "name": "Logo churn (monthly)",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "pct",
+      "period": null,
+      "formula": "churned ÷ customers at start",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "churned_customers",
+        "new_customers",
+        "customers"
+      ],
+      "flags": [],
+      "reason": "needs: churned_customers, new_customers, customers",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "ltv",
+      "name": "LTV",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "currency",
+      "period": null,
+      "formula": "MRR per customer × gross margin ÷ monthly logo churn",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "churned_customers",
+        "new_customers",
+        "customers",
+        "revenue",
+        "cogs"
+      ],
+      "flags": [],
+      "reason": "depends on Logo churn (monthly), Gross margin; needs: churned_customers, new_customers, customers, revenue, cogs",
+      "stage_note": "LTV relies on churn history most pre-seed companies don't yet have",
+      "extra_values": {}
+    },
+    {
+      "metric": "ltv_cac",
+      "name": "LTV:CAC",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "ratio",
+      "period": null,
+      "formula": "LTV ÷ CAC",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "churned_customers",
+        "new_customers",
+        "customers",
+        "revenue",
+        "cogs",
+        "sales_marketing_spend"
+      ],
+      "flags": [],
+      "reason": "depends on LTV, CAC; needs: churned_customers, new_customers, customers, revenue, cogs, sales_marketing_spend",
+      "stage_note": "LTV relies on churn history most pre-seed companies don't yet have",
+      "extra_values": {}
+    },
+    {
+      "metric": "cac_payback",
+      "name": "CAC payback",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "months",
+      "period": null,
+      "formula": "CAC ÷ (MRR per customer × gross margin)",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "sales_marketing_spend",
+        "new_customers",
+        "revenue",
+        "cogs"
+      ],
+      "flags": [],
+      "reason": "depends on CAC, Gross margin; needs: sales_marketing_spend, new_customers, revenue, cogs",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "grr",
+      "name": "GRR",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "pct",
+      "period": null,
+      "formula": "(start MRR − contraction − churned MRR) ÷ start MRR",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "mrr",
+        "churned_mrr",
+        "contraction_mrr"
+      ],
+      "flags": [],
+      "reason": "needs: mrr, churned_mrr, contraction_mrr",
+      "stage_note": "retention needs customers who have been paying for a while",
+      "extra_values": {}
+    },
+    {
+      "metric": "nrr",
+      "name": "NRR",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "pct",
+      "period": null,
+      "formula": "(start MRR + expansion − contraction − churned MRR) ÷ start MRR",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "mrr",
+        "churned_mrr",
+        "contraction_mrr",
+        "expansion_mrr"
+      ],
+      "flags": [],
+      "reason": "needs: mrr, churned_mrr, contraction_mrr, expansion_mrr",
+      "stage_note": "retention needs customers who have been paying for a while",
+      "extra_values": {}
+    },
+    {
+      "metric": "burn_multiple",
+      "name": "Burn multiple",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "ratio",
+      "period": null,
+      "formula": "net burn in period ÷ net new ARR in period",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "monthly_net_burn",
+        "mrr"
+      ],
+      "flags": [],
+      "reason": "needs: monthly_net_burn, mrr",
+      "stage_note": "burn multiple is noisy before meaningful ARR exists",
+      "extra_values": {}
+    },
+    {
+      "metric": "rule_of_40",
+      "name": "Rule of 40",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "points",
+      "period": null,
+      "formula": "YoY revenue growth % + FCF margin % (FCF margin approximated from net burn)",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "revenue",
+        "monthly_net_burn"
+      ],
+      "flags": [],
+      "reason": "needs: revenue, monthly_net_burn",
+      "stage_note": "Rule of 40 is rarely meaningful before Series A",
+      "extra_values": {}
+    },
+    {
+      "metric": "pre_money",
+      "name": "Pre-money",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "currency",
+      "period": null,
+      "formula": "reported",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "pre_money"
+      ],
+      "flags": [],
+      "reason": "the pre_seed round announced 2026-06-30 has no pre-money valuation",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "post_money",
+      "name": "Post-money",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "currency",
+      "period": null,
+      "formula": "pre-money + investment",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "pre_money"
+      ],
+      "flags": [],
+      "reason": "the pre_seed round announced 2026-06-30 is missing: pre_money",
+      "stage_note": null,
+      "extra_values": {}
+    },
+    {
+      "metric": "investor_ownership",
+      "name": "Investor ownership",
+      "status": "missing_inputs",
+      "value": null,
+      "unit": "pct",
+      "period": null,
+      "formula": "investment ÷ post-money; existing holders are diluted by the same share",
+      "inputs": [],
+      "provenance": "unknown",
+      "missing": [
+        "pre_money"
+      ],
+      "flags": [],
+      "reason": "depends on Post-money; needs: pre_money",
+      "stage_note": null,
+      "extra_values": {}
+    }
+  ]
+}
