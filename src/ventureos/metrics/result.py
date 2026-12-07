@@ -53,7 +53,7 @@ class MetricResult(StrictModel):
     flags: list[str] = []           # cautions about an ok value, e.g. small samples
     reason: str | None = None       # plain-English explanation of any status other than ok
     stage_note: str | None = None   # context about the venture's stage; never hides a value
-    extra_values: dict[str, Decimal] = {}  # secondary figures derived from `value`, same provenance
+    extra_values: dict[str, Decimal] = {}  # secondary figures, same provenance; keys ending _pct are percentages
 
     @model_validator(mode="after")
     def _status_matches_value(self) -> "MetricResult":
@@ -78,6 +78,15 @@ class MetricResult(StrictModel):
         if self.value is None:
             return "—"
         return format_value(self.value, self.unit)
+
+
+def format_extra(key: str, value: Decimal) -> str:
+    """'annualised_pct' -> 'annualised: 61.7%'; 'demo-founder:stake_after_round_pct' ->
+    'demo-founder stake after round: 48.0%'."""
+    is_pct = key.endswith("_pct")
+    label = key.removesuffix("_pct").replace(":", " ").replace("_", " ")
+    label = label.replace("fcf", "FCF")
+    return f"{label}: {value:,.1f}%" if is_pct else f"{label}: {value:,.2f}"
 
 
 def format_value(value: Decimal, unit: str) -> str:

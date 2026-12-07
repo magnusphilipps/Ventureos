@@ -43,7 +43,7 @@ Every claim in the memo traces back to a *Finding*. Every Finding cites *Evidenc
 | Environment | **uv** | One tool for venv, dependencies and running commands. |
 | Data models | **Pydantic v2** | Every input and output is a typed, validated schema. The same schemas validate LLM output and could later serve as API schemas. |
 | Money/maths | `decimal.Decimal` | Exact financial arithmetic. |
-| Tests | **pytest** | 172 tests in about 0.5 s at M2. |
+| Tests | **pytest** | 174 tests in about 0.5 s at M2. |
 | Interface | **CLI (Typer)**, as a thin layer over the library | A web API could later call the same functions. |
 | Inputs | **YAML**: one file per venture, one per person | Easy to hand-edit, diff and version. |
 | Outputs | **JSON** per stage, plus **Markdown** memo | Every intermediate result can be inspected. |
@@ -167,7 +167,7 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 
 ## 7. Testing & evaluation
 
-- **Unit tests** for every rule. Currently 172 tests covering models, intake, periods, all 20 metrics, runs and the CLI.
+- **Unit tests** for every rule. Currently 174 tests covering models, intake, periods, all 20 metrics, runs and the CLI.
 - **Synthetic case for maths:** `tests/fixtures/ventures/demo-saas` has a full set of numbers, so every calculator is tested against a hand-worked value. It lives under `tests/`, never `data/`, so it can't be mistaken for a real company.
 - **First golden case: Akro** (`data/ventures/akro`).
   - Singapore, pre-seed, $700k (June 2026), AI document intelligence for regulated industries.

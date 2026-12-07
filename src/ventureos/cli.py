@@ -13,6 +13,7 @@ import typer
 
 from ventureos.intake import LoadedVenture, ValidationReport, load_venture
 from ventureos.metrics import MetricsReport, MetricStatus, Period, compute_all
+from ventureos.metrics.result import format_extra
 from ventureos.runs import create_run
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="VentureOS — evidence-based venture qualification.")
@@ -67,7 +68,7 @@ def _print_metrics(name: str, report: MetricsReport) -> None:
             head = f"  {r.name:<20} {r.status.value:<18} {r.reason}"
         typer.secho(head, fg=_STATUS_COLOUR[r.status])
         for k, v in r.extra_values.items():
-            typer.echo(f"  {'':<20} {k}: {v:,.1f}")
+            typer.echo(f"  {'':<20} {format_extra(k, v)}")
         for f in r.flags:
             typer.echo(f"  {'':<20} flag: {f}")
         if r.stage_note:

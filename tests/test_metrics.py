@@ -120,6 +120,9 @@ def test_akro_every_metric_explains_why_it_is_missing():
         assert res.provenance.value == "unknown"
     assert r.get("runway").missing == ["cash_balance", "monthly_net_burn"]
     assert r.get("post_money").missing == ["pre_money"]
+    # Metrics built on revenue per customer list MRR and customers too, not just their dependencies' needs.
+    for m in ("ltv", "ltv_cac", "cac_payback"):
+        assert {"mrr", "customers"} <= set(r.get(m).missing), m
     assert "2026-06-30" in r.get("post_money").reason   # names the real round it looked at
 
 
@@ -369,6 +372,18 @@ def test_ltv_reports_what_its_dependencies_are_missing():
     assert r.status == MISSING and "revenue" in r.missing and "Gross margin" in r.reason
 
 
+def test_ltv_does_not_ask_for_inputs_that_are_present():
+    r = metric("ltv", *churn_inputs(14, 2, 1), fi("mrr", 14000, "2026-10"))
+    assert r.status == MISSING and "mrr" not in r.missing and "customers" not in r.missing
+
+
+def test_extra_value_labels_are_readable():
+    from ventureos.metrics.result import format_extra
+
+    assert format_extra("demo-founder:stake_after_round_pct", Decimal(48)) == "demo-founder stake after round: 48.0%"
+    assert format_extra("fcf_margin_pct", Decimal(-40)) == "FCF margin: -40.0%"
+
+
 def test_ltv_with_zero_customers_at_end_is_not_meaningful():
     # start = 0 − 0 + 5 = 5, all 5 churned; revenue per customer is 0 / 0
     r = metric("ltv", *churn_inputs(0, 0, 5), fi("mrr", 0, "2026-10"), fi("gross_margin", 80, "2026-10"))
@@ -462,7 +477,7 @@ def test_rule_of_40_stage_note_never_hides_the_value(demo):        # decision 7
 
 def test_founder_dilution(demo):
     # 60% before × (1 − 20%) = 48%
-    assert demo.get("investor_ownership").extra_values["demo-founder_after_pct"] == 48
+    assert demo.get("investor_ownership").extra_values["demo-founder:stake_after_round_pct"] == 48
 
 
 def test_safe_round_not_applicable():                                # decision 11

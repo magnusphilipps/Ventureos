@@ -426,6 +426,19 @@ def logo_churn(ctx: Context) -> Outcome:
               extra={"annualised_pct": annual * HUNDRED})
 
 
+def _with_arpa_needs(o: Outcome, ctx: Context) -> Outcome:
+    """When a dependency is missing, also list what revenue per customer would need,
+    so the founder gets one complete list of questions instead of one at a time."""
+    if o.status != MetricStatus.MISSING_INPUTS:
+        return o
+    extra = [n for n in ("mrr", "customers") if not ctx.series(n) and n not in o.missing]
+    if not extra:
+        return o
+    names = o.missing + extra
+    head = (o.reason or "").split("; needs:")[0]
+    return missing(*names, reason=f"{head} and on revenue per customer (MRR ÷ customers); needs: {', '.join(names)}")
+
+
 def _arpa(ctx: Context, at: Period | None) -> tuple[Decimal, str, list[MetricInput]] | Outcome:
     """Average MRR per customer at the end of `at` (or the latest aligned month)."""
     if at is None:
@@ -449,7 +462,7 @@ def ltv(ctx: Context) -> Outcome:
     """(MRR per customer × gross margin) ÷ monthly churn. Zero churn → not meaningful (decision 3)."""
     d = deps(ctx, "logo_churn", "gross_margin")
     if isinstance(d, Outcome):
-        return d
+        return _with_arpa_needs(d, ctx)
     churn, gm = d
     period = Period.parse(churn.period)
     a = _arpa(ctx, period)
@@ -488,7 +501,7 @@ def ltv_cac(ctx: Context) -> Outcome:
 def cac_payback(ctx: Context) -> Outcome:
     d = deps(ctx, "cac", "gross_margin")
     if isinstance(d, Outcome):
-        return d
+        return _with_arpa_needs(d, ctx)
     cac_r, gm = d
     period = Period.parse(cac_r.period)
     a = _arpa(ctx, period)
@@ -697,5 +710,5 @@ def investor_ownership(ctx: Context) -> Outcome:
         if m.equity_pct is not None:
             who = m.person_id or m.role
             inputs.append(inp(m.equity_pct, f"equity_pct:{who}", m.equity_pct.period))
-            extra[f"{who}_after_pct"] = m.equity_pct.value * (ONE - ownership / HUNDRED)
+            extra[f"{who}:stake_after_round_pct"] = m.equity_pct.value * (ONE - ownership / HUNDRED)
     return ok(ownership, "pct", r.period, inputs, flags=list(post.flags), extra=extra)
