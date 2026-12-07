@@ -4,7 +4,7 @@ An evidence-based **Venture Qualification Engine**: it analyses an early-stage c
 
 > **The one rule:** the memo can only say what the evidence ledger supports.
 
-Status: **M0 (skeleton) + M1 (Venture Intake)** done. See the roadmap in `docs/stack-and-architecture.md`.
+Status: **M0 (skeleton), M1 (Venture Intake) and M2 (Metrics & Valuation Calculator)** done. Next: M3 (Evidence Framework). See the roadmap in `docs/stack-and-architecture.md`.
 
 Each milestone has a briefing (before) and a summary (after) in `docs/milestones/`. In Claude Code, use `/brief M2` and `/summary M2`.
 
@@ -51,8 +51,11 @@ One short entry per milestone. The full reasoning is in each milestone's briefin
 - **Key decisions:** people are stored separately from ventures ([ADR 0001](docs/decisions/0001-people-separate-from-ventures.md)); provenance is required from intake onwards, and press releases count as founder claims ([0002](docs/decisions/0002-provenance-from-intake.md)); runs are never edited ([0003](docs/decisions/0003-append-only-runs.md)); plain Python now, LangGraph evaluated at M5 ([0004](docs/decisions/0004-orchestration-plain-python-langgraph-later.md)).
 - **Docs:** [summary](docs/milestones/M00-M01-skeleton-and-intake/summary.md). Built before the briefing process existed, so it has no briefing.
 
-### M2 — Metrics & Valuation Calculator (in progress)
-- [Briefing](docs/milestones/M02-metrics-calculator/briefing.md), approved. Build in progress.
+### M2 — Metrics & Valuation Calculator ✓
+- **What was built:** 20 exact calculators (MRR, ARR, growth, churn, NRR/GRR, CAC, LTV, burn multiple, Rule of 40, valuation and dilution), a `ventureos metrics` command, `metrics.json` in every run, and a synthetic Demo SaaS company for testing the maths.
+- **How it works:** each calculator is a small pure function over `Decimal` that returns a result with its value, formula, inputs and provenance (the weakest of its inputs). When it can't calculate, it says why: inputs missing, not applicable, inputs inconsistent, or not meaningful. For Akro, all 20 come back as "missing inputs", which is the list of questions to ask the founders.
+- **Key decisions:** one written definition per metric, e.g. fully loaded CAC, monthly churn annualised by compounding, NRR never auto-annualised, no LTV when churn is 0, priced equity only for valuation ([ADR 0005](docs/decisions/0005-metric-definitions.md)). Stage adds notes but never hides a number. Inputs from mismatched periods or currencies are refused, not guessed.
+- **Docs:** [briefing](docs/milestones/M02-metrics-calculator/briefing.md) · [summary](docs/milestones/M02-metrics-calculator/summary.md).
 
 ## Layout
 

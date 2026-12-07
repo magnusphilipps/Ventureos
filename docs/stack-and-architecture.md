@@ -185,8 +185,8 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 |---|---|---|
 | M0 | Skeleton: uv, pytest, Typer CLI, RunRecord, append-only runs | ✓ done |
 | M1 | Venture Intake: profiles, provenance, validation, quality warnings, Akro case | ✓ done |
-| M2 | Metrics & Valuation Calculator: 20 calculators, applicability, full tests | ✓ built (summary pending) |
-| M3 | Evidence Framework: ledger, provenance propagation, evidence subjects | |
+| M2 | Metrics & Valuation Calculator: 20 calculators, applicability, full tests | ✓ done |
+| M3 | Evidence Framework: ledger, provenance propagation, evidence subjects | next |
 | M4 | Founder Signal Engine: first LLM stage, extraction only | |
 | M5 | Market Attractiveness Engine: first research loop; LangGraph evaluation | |
 | M6 | Company / USP Engine | |
