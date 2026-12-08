@@ -57,6 +57,9 @@ One short entry per milestone. The full reasoning is in each milestone's briefin
 - **Key decisions:** one written definition per metric, e.g. fully loaded CAC, monthly churn annualised by compounding, NRR never auto-annualised, no LTV when churn is 0, priced equity only for valuation ([ADR 0005](docs/decisions/0005-metric-definitions.md)). Stage adds notes but never hides a number. Inputs from mismatched periods or currencies are refused, not guessed.
 - **Docs:** [briefing](docs/milestones/M02-metrics-calculator/briefing.md) · [summary](docs/milestones/M02-metrics-calculator/summary.md).
 
+### M3 — Evidence Framework (in progress)
+- [Briefing](docs/milestones/M03-evidence-framework/briefing.md), awaiting approval.
+
 ## Layout
 
 ```
