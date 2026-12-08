@@ -1,0 +1,1018 @@
+{
+  "venture_id": "akro",
+  "items": [
+    {
+      "id": "ev-claim-ba02dda5",
+      "kind": "claim",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Automates data workflows in regulated industries using proprietary models that read scanned documents, handwriting and messy forms.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: description"
+      ],
+      "as_of": "2026-06-30"
+    },
+    {
+      "id": "ev-claim-260da434",
+      "kind": "claim",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "product",
+      "statement": "Proprietary models read scanned documents, handwriting and messy forms.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: founder_claims[0]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-claim-3163911c",
+      "kind": "claim",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "product",
+      "statement": "Uses a network of specialised models rather than one general-purpose model.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: founder_claims[1]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-claim-f2da7c23",
+      "kind": "claim",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "product",
+      "statement": "Faster and cheaper than alternatives, with complete data privacy.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: founder_claims[2]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-claim-a71ed651",
+      "kind": "claim",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "competition",
+      "statement": "Higher extraction accuracy than frontier AI models and existing document-intelligence tools.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: founder_claims[3]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-claim-99e4ecfa",
+      "kind": "claim",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "Has customers in defence, financial services and logistics, including government and enterprise clients.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: founder_claims[4]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-claim-b7012a2d",
+      "kind": "claim",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "Moved from early prototype to production deployments within its first year.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: founder_claims[5]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-claim-c7506648",
+      "kind": "claim",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "Signed a strategic partnership with ti&m to extend reach in APAC and EMEA.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: founder_claims[6]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-claim-b981d8fb",
+      "kind": "claim",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "financials",
+      "statement": "Round will fund engineering hires and AI hardware for research.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: founder_claims[7]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-fact-9016e38a",
+      "kind": "fact",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "team",
+      "statement": "headcount: 8 (2026-06) — full-time-equivalent staff at end of period. Note: Company says team grew from 2 to 8 in its first year",
+      "value": "8",
+      "unit": "count",
+      "period": "2026-06",
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: financials[0]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-prof-aa34cb9a",
+      "kind": "profile",
+      "subject": {
+        "kind": "person",
+        "id": "marcus-quek"
+      },
+      "topic": "team",
+      "statement": "Co-Founder & CEO of Akro",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: team[0]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-prof-abcce53e",
+      "kind": "profile",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "team",
+      "statement": "Unidentified team member (Co-Founder(s)): Lead investor's statement refers to \"the founders\" (plural), so at least one other co-founder exists. Not named in the source.",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "inference",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: team[1]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-prof-092e2780",
+      "kind": "profile",
+      "subject": {
+        "kind": "person",
+        "id": "marcus-quek"
+      },
+      "topic": "team",
+      "statement": "Co-Founder & CEO at Akro (current)",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "people/marcus-quek.yaml: roles[0]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-fact-fa1053be",
+      "kind": "fact",
+      "subject": {
+        "kind": "funding_round",
+        "id": "akro/pre_seed-2026-06-30"
+      },
+      "topic": "financials",
+      "statement": "Pre-seed round of USD 700,000, announced 2026-06-30; instrument: unknown; led by Amigos Venture Capital; also: Strategic angels (financial services, healthcare, consumer tech) — unnamed",
+      "value": "700000",
+      "unit": "USD",
+      "period": "2026-06",
+      "provenance": "founder_claim",
+      "source_ids": [
+        "src-bec7f413"
+      ],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: funding_history[0]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-342bb9c9",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Identity and background of the other co-founder(s)",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[0]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-ace8c2a5",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Founding date",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[1]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-09b5fff1",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Revenue / ARR and number of paying customers (vs pilots)",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[2]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-3ed93561",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Customer names, contract sizes and concentration",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[3]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-ee0f48b8",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Pricing model (per document, per seat, licence, on-premise deployment fee)",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[4]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-5c5526f0",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Accuracy benchmark — datasets, methodology, which frontier models compared",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[5]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-e3d3b5ec",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Instrument and valuation of the pre-seed round",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[6]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-a5405a75",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Monthly burn and runway",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[7]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-abf8ae23",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Scope and commercial terms of the ti&m partnership",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[8]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-267ec5ad",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "other",
+      "statement": "Whether models are trained from scratch or fine-tuned from open-weight models",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "venture.yaml: unknowns[9]"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-b301cc15",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "mrr is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "mrr",
+        "arr",
+        "mom_growth",
+        "ltv",
+        "ltv_cac",
+        "cac_payback",
+        "grr",
+        "nrr",
+        "burn_multiple"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-285fa6d1",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "mrr or revenue is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "yoy_growth",
+        "cagr"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-4c03384c",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "financials",
+      "statement": "revenue is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "gross_margin",
+        "ltv",
+        "ltv_cac",
+        "cac_payback",
+        "rule_of_40"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-f535871a",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "financials",
+      "statement": "cogs is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "gross_margin",
+        "ltv",
+        "ltv_cac",
+        "cac_payback"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-34b9b4d9",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "financials",
+      "statement": "monthly_net_burn is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "net_burn",
+        "runway",
+        "burn_multiple",
+        "rule_of_40"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-d1908e56",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "financials",
+      "statement": "cash_balance is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "runway"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-75b68b21",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "financials",
+      "statement": "sales_marketing_spend is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "cac",
+        "ltv_cac",
+        "cac_payback"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-771f58e9",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "new_customers is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "cac",
+        "logo_churn",
+        "ltv",
+        "ltv_cac",
+        "cac_payback"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-20101b38",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "churned_customers is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "logo_churn",
+        "ltv",
+        "ltv_cac"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-80566ba1",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "customers is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "logo_churn",
+        "ltv",
+        "ltv_cac",
+        "cac_payback"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-96b6b673",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "churned_mrr is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "grr",
+        "nrr"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-e91a075b",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "contraction_mrr is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "grr",
+        "nrr"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-f45a9a91",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "traction",
+      "statement": "expansion_mrr is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "nrr"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    },
+    {
+      "id": "ev-unkn-16608bf6",
+      "kind": "unknown",
+      "subject": {
+        "kind": "venture",
+        "id": "akro"
+      },
+      "topic": "financials",
+      "statement": "pre_money is unknown",
+      "value": null,
+      "unit": null,
+      "period": null,
+      "provenance": "unknown",
+      "source_ids": [],
+      "derived_from": [],
+      "blocks": [
+        "pre_money",
+        "post_money",
+        "investor_ownership"
+      ],
+      "caveats": [],
+      "supports": [],
+      "contradicts": [],
+      "origins": [
+        "metrics: missing inputs"
+      ],
+      "as_of": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-bec7f413",
+      "reference": "https://technode.global/2026/06/30/singapore-based-ai-startup-akro-raises-700000-pre-seed-led-by-amigos-venture-capital/",
+      "independent": false,
+      "cited_by": 13
+    }
+  ],
+  "checks": [],
+  "discrepancies": [],
+  "warnings": [
+    "listed in sources but not cited by any item: https://akro.ai"
+  ]
+}
