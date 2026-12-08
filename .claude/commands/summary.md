@@ -10,7 +10,7 @@ Write the **summary** for milestone $ARGUMENTS.
 3. Create `summary.md` in the same folder, following `docs/milestones/_templates/summary.md` exactly:
    - "How it works" walks through the actual files in reading order and quotes the few lines that matter most;
    - "Design decisions made" calls out anything that differs from the briefing, and why.
-4. Update the roadmap status table in `docs/stack-and-architecture.md` §8.
+4. Update the roadmap status: the table in `docs/stack-and-architecture.md` §8, and the status table and this milestone's step in `docs/roadmap.md` (add its briefing and summary links).
 5. Update the project `README.md`, keeping it **general**:
    - the status line and any new commands in "Quick start";
    - one short entry for this milestone in the "Milestones" section: what was built, how it works in a sentence or two, and the key decisions, linking to the ADRs and to the milestone's `briefing.md` and `summary.md`.
