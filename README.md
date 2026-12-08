@@ -4,7 +4,7 @@ An evidence-based **Venture Qualification Engine**: it analyses an early-stage c
 
 > **The one rule:** the memo can only say what the evidence ledger supports.
 
-Status: **M0 (skeleton), M1 (Venture Intake) and M2 (Metrics & Valuation Calculator)** done. Next: M3 (Evidence Framework). **Step-by-step plan: [docs/roadmap.md](docs/roadmap.md).**
+Status: **M0 (skeleton), M1 (Venture Intake), M2 (Metrics & Valuation Calculator) and M3 (Evidence Framework)** done. Next: M4 (Founder Signal Engine). **Step-by-step plan: [docs/roadmap.md](docs/roadmap.md).**
 
 Each milestone has a briefing (before) and a summary (after) in `docs/milestones/`. In Claude Code, use `/brief M2` and `/summary M2`.
 
@@ -58,8 +58,11 @@ One short entry per milestone. The full reasoning is in each milestone's briefin
 - **Key decisions:** one written definition per metric, e.g. fully loaded CAC, monthly churn annualised by compounding, NRR never auto-annualised, no LTV when churn is 0, priced equity only for valuation ([ADR 0005](docs/decisions/0005-metric-definitions.md)). Stage adds notes but never hides a number. Inputs from mismatched periods or currencies are refused, not guessed.
 - **Docs:** [briefing](docs/milestones/M02-metrics-calculator/briefing.md) · [summary](docs/milestones/M02-metrics-calculator/summary.md).
 
-### M3 — Evidence Framework (in progress)
-- [Briefing](docs/milestones/M03-evidence-framework/briefing.md), approved. Build in progress.
+### M3 — Evidence Framework ✓
+- **What was built:** an evidence ledger listing everything VentureOS knows about a venture (claims, facts, founder profiles, metrics and known unknowns), a `ventureos evidence` command, `evidence.json` in every run, and consistency checks on the numbers.
+- **How it works:** each item gets a stable ID derived from its content, a subject (venture, person or funding round), a provenance label and links to its sources. Metrics link back to the inputs they were calculated from. A source counts as independent only if nobody cites it as a founder claim. For Akro, all 38 items rest on one source, which isn't independent. Checks such as the MRR bridge record any contradictions as discrepancies, and an integrity check rejects references to IDs that don't exist. This is the gate that M4's AI output will have to pass.
+- **Key decisions:** the ledger is rebuilt for each run; IDs are content hashes, so citations never move; there is no confidence score on evidence, because confidence belongs to judgements; findings and gaps wait for M4 and M9; benchmarks moved to M7 ([ADR 0006](docs/decisions/0006-evidence-ledger.md)).
+- **Docs:** [briefing](docs/milestones/M03-evidence-framework/briefing.md) · [summary](docs/milestones/M03-evidence-framework/summary.md).
 
 ## Layout
 

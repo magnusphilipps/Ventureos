@@ -33,8 +33,8 @@ Each milestone adds one stage. A stage reads only the outputs of the stages befo
 | M0 | Skeleton | ✓ done |
 | M1 | Venture Intake | ✓ done |
 | M2 | Metrics & Valuation Calculator | ✓ done |
-| M3 | Evidence Framework | in progress: built, summary pending |
-| M4 | Founder Signal Engine | |
+| M3 | Evidence Framework | ✓ done |
+| M4 | Founder Signal Engine | next |
 | M5 | Market Attractiveness Engine | |
 | M6 | Company / USP Engine | |
 | M7 | Traction / Evidence Engine | |
@@ -61,7 +61,7 @@ Each milestone adds one stage. A stage reads only the outputs of the stages befo
 - **Key idea:** if a number can be calculated, calculate it. Never ask an AI to do arithmetic. A metric that can't be calculated says why.
 - **Docs:** [briefing](milestones/M02-metrics-calculator/briefing.md) · [summary](milestones/M02-metrics-calculator/summary.md) · [ADR 0005](decisions/0005-metric-definitions.md).
 
-### M3 — Evidence Framework (in progress)
+### M3 — Evidence Framework ✓
 - **Builds:** the evidence ledger, one list of everything known about a venture:
   - stable IDs that later stages must cite;
   - subjects (venture, person, funding round);
@@ -69,6 +69,7 @@ Each milestone adds one stage. A stage reads only the outputs of the stages befo
   - known unknowns;
   - consistency checks (MRR bridge, customer roll-forward, reported vs calculated).
 - **Why here:** before any AI writes anything, there has to be something to cite and a way to reject citations that don't exist.
+- **Docs:** [briefing](milestones/M03-evidence-framework/briefing.md) · [summary](milestones/M03-evidence-framework/summary.md) · [ADR 0006](decisions/0006-evidence-ledger.md).
 
 ### M4 — Founder Signal Engine
 - **Builds:** the first AI stage. It extracts evidence about founders from their backgrounds (experience, domain expertise, technical and commercial capability, previous startups) into the ledger.

@@ -43,7 +43,7 @@ Every claim in the memo traces back to a *Finding*. Every Finding cites *Evidenc
 | Environment | **uv** | One tool for venv, dependencies and running commands. |
 | Data models | **Pydantic v2** | Every input and output is a typed, validated schema. The same schemas validate LLM output and could later serve as API schemas. |
 | Money/maths | `decimal.Decimal` | Exact financial arithmetic. |
-| Tests | **pytest** | 222 tests in about 0.6 s at M3. |
+| Tests | **pytest** | 222 tests in about 0.7 s at M3. |
 | Interface | **CLI (Typer)**, as a thin layer over the library | A web API could later call the same functions. |
 | Inputs | **YAML**: one file per venture, one per person | Easy to hand-edit, diff and version. |
 | Outputs | **JSON** per stage, plus **Markdown** memo | Every intermediate result can be inspected. |
@@ -187,8 +187,8 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 | M0 | Skeleton: uv, pytest, Typer CLI, RunRecord, append-only runs | ✓ done |
 | M1 | Venture Intake: profiles, provenance, validation, quality warnings, Akro case | ✓ done |
 | M2 | Metrics & Valuation Calculator: 20 calculators, applicability, full tests | ✓ done |
-| M3 | Evidence Framework: ledger, provenance propagation, evidence subjects | ✓ built (summary pending) |
-| M4 | Founder Signal Engine: first LLM stage, extraction only | |
+| M3 | Evidence Framework: ledger, provenance propagation, evidence subjects | ✓ done |
+| M4 | Founder Signal Engine: first LLM stage, extraction only | next |
 | M5 | Market Attractiveness Engine: first research loop; LangGraph evaluation | |
 | M6 | Company / USP Engine | |
 | M7 | Traction / Evidence Engine | |
