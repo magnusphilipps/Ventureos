@@ -8,3 +8,6 @@ dist/
 # but raw downloaded source files can be large or confidential:
 data/ventures/*/sources/*
 !data/ventures/*/sources/.gitkeep
+
+# Plain-text reports saved from the CLI for reading (regenerate any time)
+reports/

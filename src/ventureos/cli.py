@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import typer
@@ -104,7 +105,10 @@ _PROVENANCE_COLOUR = {
 
 
 def _short(text: str, width: int = 100) -> str:
-    return text if len(text) <= width else text[: width - 1] + "…"
+    """Shorten long text on screen; when the output is saved to a file, keep it whole."""
+    if not sys.stdout.isatty() or len(text) <= width:
+        return text
+    return text[: width - 1] + "…"
 
 
 def _print_ledger(name: str, ledger: Ledger, subject: str | None, kind: str | None) -> None:
