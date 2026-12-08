@@ -4,7 +4,7 @@ An evidence-based **Venture Qualification Engine**: it analyses an early-stage c
 
 > **The one rule:** the memo can only say what the evidence ledger supports.
 
-Status: **M0 (skeleton), M1 (Venture Intake) and M2 (Metrics & Valuation Calculator)** done. Next: M3 (Evidence Framework). See the roadmap in `docs/stack-and-architecture.md`.
+Status: **M0 (skeleton), M1 (Venture Intake) and M2 (Metrics & Valuation Calculator)** done. Next: M3 (Evidence Framework). **Step-by-step plan: [docs/roadmap.md](docs/roadmap.md).**
 
 Each milestone has a briefing (before) and a summary (after) in `docs/milestones/`. In Claude Code, use `/brief M2` and `/summary M2`.
 
