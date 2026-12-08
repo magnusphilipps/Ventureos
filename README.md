@@ -17,7 +17,8 @@ uv sync                                   # creates .venv and installs everythin
 uv run ventureos validate data/ventures/akro   # check a venture + its founders
 uv run ventureos metrics data/ventures/akro    # calculate the 20 metrics (no run folder)
 uv run ventureos metrics tests/fixtures/ventures/demo-saas   # a synthetic company with every number
-uv run ventureos run data/ventures/akro        # validate + metrics, saved in a new append-only run folder
+uv run ventureos evidence data/ventures/akro   # the evidence ledger: every item, its source and checks
+uv run ventureos run data/ventures/akro        # validate + metrics + evidence, saved in a new append-only run folder
 uv run pytest                                  # run the test suite
 ```
 
@@ -67,6 +68,7 @@ src/ventureos/
   models/       Pydantic schemas: common (Provenance, Fact, Claim), person, venture, run
   intake/       YAML loading + validation + quality warnings
   metrics/      the 20 calculators, their registry and MetricResult
+  evidence/     the evidence ledger: stable IDs, sources, consistency checks
   runs.py       append-only run folders
   cli.py        thin command-line layer
 data/

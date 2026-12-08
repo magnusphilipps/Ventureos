@@ -55,8 +55,10 @@ KNOWN_FINANCIAL_INPUTS: dict[str, tuple[str, str]] = {
     "customers": ("count", "paying customers at end of period"),
     "new_customers": ("count", "paying customers added in the period"),
     "churned_customers": ("count", "paying customers lost in the period"),
-    # The "MRR bridge": how existing customers' MRR moved during the period.
-    # Needed for gross and net revenue retention (GRR / NRR).
+    # The "MRR bridge": how MRR moved during the period. expansion / contraction /
+    # churned are needed for GRR and NRR; with new_mrr the bridge can be checked
+    # (start + new + expansion − contraction − churned = end).
+    "new_mrr": ("currency", "MRR from customers won during the period"),
     "expansion_mrr": ("currency", "MRR added by existing customers (upsells) during the period"),
     "contraction_mrr": ("currency", "MRR lost to downgrades by customers who stayed, during the period"),
     "churned_mrr": ("currency", "MRR lost from customers who left during the period"),

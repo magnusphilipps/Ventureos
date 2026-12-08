@@ -5,6 +5,7 @@ Every analysis run gets its own folder under data/ventures/<id>/runs/<run_id>/:
     run.json      RunRecord: what produced this run
     inputs/       frozen copy of venture.yaml and every founder file used
     metrics.json  MetricsReport from the metrics stage (M2)
+    evidence.json Ledger from the evidence stage (M3)
 
 Each later milestone adds one JSON file per pipeline stage to the same folder.
 An existing run folder is never written to again.

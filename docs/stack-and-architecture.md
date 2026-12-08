@@ -1,6 +1,6 @@
 # VentureOS — Stack & Architecture
 
-**Status:** v0.4 (2026-12-06). M0, M1 and M2 are built.
+**Status:** v0.5 (2026-12-08). M0, M1, M2 and M3 are built.
 **Companion docs:**
 - `brief.md`: source of truth for V1 scope.
 - `later-stage-vision.md`: architectural context only. **Nothing in it gets built in V1.**
@@ -43,7 +43,7 @@ Every claim in the memo traces back to a *Finding*. Every Finding cites *Evidenc
 | Environment | **uv** | One tool for venv, dependencies and running commands. |
 | Data models | **Pydantic v2** | Every input and output is a typed, validated schema. The same schemas validate LLM output and could later serve as API schemas. |
 | Money/maths | `decimal.Decimal` | Exact financial arithmetic. |
-| Tests | **pytest** | 174 tests in about 0.5 s at M2. |
+| Tests | **pytest** | 222 tests in about 0.6 s at M3. |
 | Interface | **CLI (Typer)**, as a thin layer over the library | A web API could later call the same functions. |
 | Inputs | **YAML**: one file per venture, one per person | Easy to hand-edit, diff and version. |
 | Outputs | **JSON** per stage, plus **Markdown** memo | Every intermediate result can be inspected. |
@@ -78,14 +78,14 @@ Slowness in a typical Python backend usually comes from row-by-row loops over la
 ventureos/
   pyproject.toml  README.md  CLAUDE.md  .env.example
   docs/  brief.md  later-stage-vision.md  stack-and-architecture.md  decisions/
-  config/stage_profiles.yaml          # planned (M3 or later, with benchmarks)
+  config/stage_profiles.yaml          # planned (M7, with benchmarks)
   src/ventureos/
     models/        common.py (Provenance, Fact, Claim, Sourced), person.py, venture.py, run.py   ✓
     intake/        loader.py: YAML → models, errors vs quality warnings                         ✓
     runs.py        append-only run folders + RunRecord                                           ✓
     cli.py         validate, run                                                                 ✓
     metrics/       periods.py, result.py (MetricResult), calculators.py, registry.py, engine.py              ✓
-    evidence/      M3
+    evidence/      models.py (EvidenceItem, Source, Ledger), ids.py, build.py, checks.py                     ✓
     research/      M5: search + fetch + cache, no judgement
     engines/       M4–M9
     llm/           M4: interface.py + anthropic.py + prompts/*.md
@@ -138,8 +138,9 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 
 **Implemented at M2:** `MetricResult` (status + value + formula + inputs + weakest provenance + reason + flags + stage note) and `MetricsReport`. New financial inputs: `expansion_mrr`, `contraction_mrr`, `churned_mrr`. New intake rules: no negative inputs except `monthly_net_burn` and `gross_margin` (≤ 100); equity 0–100.
 
-**Planned for M3–M9:**
-- `Evidence`: with a `subject`.
+**Implemented at M3:** `EvidenceItem` (stable ID, kind, subject, topic, statement, value, provenance, sources, `derived_from`, `blocks`, `contradicts`), `Source` (independence), `CheckResult`, `Discrepancy` and `Ledger` with `check_citations()` and `validate_integrity()` (ADR 0006). New financial input: `new_mrr`.
+
+**Planned for M4–M9:**
 - `Finding`: separate `founder_claim` and `assessment` fields.
 - `Gap`: with `evidence_that_would_resolve`.
 
@@ -167,7 +168,7 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 
 ## 7. Testing & evaluation
 
-- **Unit tests** for every rule. Currently 174 tests covering models, intake, periods, all 20 metrics, runs and the CLI.
+- **Unit tests** for every rule. Currently 222 tests covering models, intake, periods, all 20 metrics, the evidence ledger, runs and the CLI.
 - **Synthetic case for maths:** `tests/fixtures/ventures/demo-saas` has a full set of numbers, so every calculator is tested against a hand-worked value. It lives under `tests/`, never `data/`, so it can't be mistaken for a real company.
 - **First golden case: Akro** (`data/ventures/akro`).
   - Singapore, pre-seed, $700k (June 2026), AI document intelligence for regulated industries.
@@ -186,7 +187,7 @@ Implemented at M1: `Provenance`, `Sourced`, `Claim`, `Fact`, `FinancialInput`, `
 | M0 | Skeleton: uv, pytest, Typer CLI, RunRecord, append-only runs | ✓ done |
 | M1 | Venture Intake: profiles, provenance, validation, quality warnings, Akro case | ✓ done |
 | M2 | Metrics & Valuation Calculator: 20 calculators, applicability, full tests | ✓ done |
-| M3 | Evidence Framework: ledger, provenance propagation, evidence subjects | next |
+| M3 | Evidence Framework: ledger, provenance propagation, evidence subjects | ✓ built (summary pending) |
 | M4 | Founder Signal Engine: first LLM stage, extraction only | |
 | M5 | Market Attractiveness Engine: first research loop; LangGraph evaluation | |
 | M6 | Company / USP Engine | |

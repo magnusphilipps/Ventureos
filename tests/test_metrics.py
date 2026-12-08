@@ -579,7 +579,7 @@ def test_cli_run_writes_metrics_json(data_dir):
     vdir = data_dir()
     assert runner.invoke(app, ["run", str(vdir)]).exit_code == 0
     (run_dir,) = (vdir / "runs").iterdir()
-    assert json.loads((run_dir / "run.json").read_text())["stages_completed"] == ["intake", "metrics"]
+    assert json.loads((run_dir / "run.json").read_text())["stages_completed"] == ["intake", "metrics", "evidence"]
     metrics = json.loads((run_dir / "metrics.json").read_text())
     assert metrics["venture_id"] == "testco" and len(metrics["results"]) == 20
 

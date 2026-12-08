@@ -2,6 +2,7 @@
 
     ventureos validate data/ventures/akro
     ventureos metrics  data/ventures/akro [--as-of 2026-09] [--json]
+    ventureos evidence data/ventures/akro [--subject person:marcus-quek] [--kind unknown] [--json]
     ventureos run      data/ventures/akro
 """
 
@@ -11,6 +12,7 @@ from pathlib import Path
 
 import typer
 
+from ventureos.evidence import EvidenceKind, Ledger, build_ledger
 from ventureos.intake import LoadedVenture, ValidationReport, load_venture
 from ventureos.metrics import MetricsReport, MetricStatus, Period, compute_all
 from ventureos.metrics.result import format_extra
@@ -95,15 +97,90 @@ def metrics(venture_dir: Path, people_dir: Path | None = PeopleDir, as_of: str |
         _print_metrics(loaded.venture.name, report)
 
 
+_PROVENANCE_COLOUR = {
+    "verified": typer.colors.GREEN, "external": typer.colors.CYAN, "founder_claim": typer.colors.YELLOW,
+    "inference": typer.colors.MAGENTA, "unknown": typer.colors.BRIGHT_BLACK,
+}
+
+
+def _short(text: str, width: int = 100) -> str:
+    return text if len(text) <= width else text[: width - 1] + "…"
+
+
+def _print_ledger(name: str, ledger: Ledger, subject: str | None, kind: str | None) -> None:
+    items = [i for i in ledger.items
+             if (subject is None or str(i.subject) == subject) and (kind is None or i.kind == kind)]
+    independent = sum(s.independent for s in ledger.sources)
+    typer.secho(f"{name} — {len(ledger.items)} evidence items · {len(ledger.sources)} source(s) "
+                f"({independent} independent) · {len(ledger.discrepancies)} discrepanc"
+                f"{'y' if len(ledger.discrepancies) == 1 else 'ies'}", bold=True)
+    if subject or kind:
+        typer.echo(f"showing {len(items)} matching item(s)")
+
+    for subj in dict.fromkeys(str(i.subject) for i in items):
+        typer.secho(f"\n{subj}", bold=True)
+        for i in (x for x in items if str(x.subject) == subj):
+            line = f"  {i.id:<18} {i.kind.value:<8} {i.topic:<12} {i.provenance.value:<14} {_short(i.statement)}"
+            typer.secho(line, fg=_PROVENANCE_COLOUR[i.provenance.value])
+            refs = [*i.source_ids, *(f"from {d}" for d in i.derived_from)]
+            if i.blocks:
+                refs.append("blocks: " + ", ".join(i.blocks))
+            if i.contradicts:
+                refs.append("contradicts: " + ", ".join(i.contradicts))
+            if refs:
+                typer.echo(f"  {'':<18} " + " · ".join(refs))
+            for c in i.caveats:
+                typer.echo(f"  {'':<18} caveat: {c}")
+
+    if subject is None and kind is None:
+        typer.secho("\nSources", bold=True)
+        for s in ledger.sources:
+            label = "independent" if s.independent else "not independent"
+            typer.echo(f"  {s.id:<13} {label:<16} cited by {s.cited_by:<3} {_short(s.reference, 80)}")
+        if ledger.checks:
+            typer.secho("\nConsistency checks", bold=True)
+            for c in ledger.checks:
+                typer.secho(f"  {'✓' if c.passed else '✗'} {c.check:<23} {c.detail}",
+                            fg=typer.colors.GREEN if c.passed else typer.colors.RED)
+        if ledger.discrepancies:
+            typer.secho("\nDiscrepancies", bold=True)
+            for d in ledger.discrepancies:
+                typer.secho(f"  {d.id:<12} {d.check:<23} {d.explanation}", fg=typer.colors.RED)
+                typer.echo(f"  {'':<12} evidence: {', '.join(d.evidence_ids)}")
+        for w in ledger.warnings:
+            typer.secho(f"  WARNING  {w}", fg=typer.colors.YELLOW)
+
+
+@app.command()
+def evidence(venture_dir: Path, people_dir: Path | None = PeopleDir,
+             subject: str | None = typer.Option(None, "--subject", help="Only this subject, e.g. person:marcus-quek"),
+             kind: str | None = typer.Option(None, "--kind", help="Only this kind: claim, fact, metric, profile, unknown"),
+             json: bool = typer.Option(False, "--json", help="Print the full ledger as JSON")) -> None:
+    """Build and show the evidence ledger for a venture. Doesn't create a run folder."""
+    if kind is not None and kind not in {k.value for k in EvidenceKind}:
+        typer.secho(f"✗ --kind must be one of: {', '.join(k.value for k in EvidenceKind)}", fg=typer.colors.RED)
+        raise typer.Exit(1)
+    loaded, _ = _load_or_exit(venture_dir, people_dir, f"✗ {venture_dir}: validation failed — no ledger built")
+    ledger = build_ledger(loaded, compute_all(loaded.venture))
+    if json:
+        typer.echo(ledger.model_dump_json(indent=2))
+    else:
+        _print_ledger(loaded.venture.name, ledger, subject, kind)
+
+
 @app.command()
 def run(venture_dir: Path, people_dir: Path | None = PeopleDir) -> None:
-    """Validate, calculate metrics, and save everything in a new append-only run folder."""
+    """Validate, calculate metrics, build the evidence ledger, and save it all in a new run folder."""
     loaded, _ = _load_or_exit(venture_dir, people_dir, "✗ validation failed — no run created")
     report = compute_all(loaded.venture)
+    ledger = build_ledger(loaded, report)
     run_dir = create_run(
         loaded,
-        stages_completed=["intake", "metrics"],
-        outputs={"metrics.json": report.model_dump_json(indent=2) + "\n"},
+        stages_completed=["intake", "metrics", "evidence"],
+        outputs={
+            "metrics.json": report.model_dump_json(indent=2) + "\n",
+            "evidence.json": ledger.model_dump_json(indent=2) + "\n",
+        },
     )
     typer.secho(f"✓ run created: {run_dir}", fg=typer.colors.GREEN, bold=True)
 

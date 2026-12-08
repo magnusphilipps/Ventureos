@@ -37,8 +37,11 @@ financials:
   - {name: mrr, value: 40000, unit: USD, period: 2026-09, provenance: founder_claim, source: "synthetic: deck"}
   - {name: mrr, value: 42000, unit: USD, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
 
-  # October 2026: customers and the MRR bridge (40,000 + 1,000 new + 3,000 − 500 − 1,500 = 42,000).
+  # October 2026: customers (13 + 2 new − 1 churned = 14) and the MRR bridge
+  # (40,000 + 1,000 new + 3,000 − 500 − 1,500 = 42,000). Both reconcile, for the M3 checks.
+  - {name: customers, value: 13, unit: count, period: 2026-09, provenance: founder_claim, source: "synthetic: deck"}
   - {name: customers, value: 14, unit: count, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
+  - {name: new_mrr, value: 1000, unit: USD, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
   - {name: new_customers, value: 2, unit: count, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
   - {name: churned_customers, value: 1, unit: count, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
   - {name: expansion_mrr, value: 3000, unit: USD, period: 2026-10, provenance: founder_claim, source: "synthetic: deck"}
