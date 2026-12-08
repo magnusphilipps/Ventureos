@@ -58,7 +58,7 @@ One short entry per milestone. The full reasoning is in each milestone's briefin
 - **Docs:** [briefing](docs/milestones/M02-metrics-calculator/briefing.md) · [summary](docs/milestones/M02-metrics-calculator/summary.md).
 
 ### M3 — Evidence Framework (in progress)
-- [Briefing](docs/milestones/M03-evidence-framework/briefing.md), awaiting approval.
+- [Briefing](docs/milestones/M03-evidence-framework/briefing.md), approved. Build in progress.
 
 ## Layout
 

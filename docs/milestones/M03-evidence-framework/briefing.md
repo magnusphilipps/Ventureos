@@ -1,6 +1,8 @@
 # M3 — Evidence Framework: Briefing
 
-**Status:** awaiting approval · **Date:** 2026-12-08
+**Status:** approved · **Date:** 2026-12-08
+
+> **Owner's answers (2026-12-08):** "Accept all". Every recommendation in §6 (decisions 1–12) is accepted as written.
 
 ## 1. In one paragraph
 M3 builds the **evidence ledger**: one list, per venture and per run, of every piece of information VentureOS holds.
